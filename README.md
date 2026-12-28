@@ -1,5 +1,7 @@
 # Real-Time Statistical Arbitrage & Live Pairs Trading Monitor
 
+**Live Terminal:** [https://khushimalik3122.github.io/live-pairs-trading-monitor/](https://khushimalik3122.github.io/live-pairs-trading-monitor/)
+
 A **Market-Neutral Pairs Trading System** combining a **Python Quantitative Research Engine** with a **24/7 Zero-Latency TypeScript/HTML Live Terminal** hosted on GitHub Pages.
 
 ---

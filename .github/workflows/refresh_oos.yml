@@ -1,0 +1,31 @@
+name: Refresh OOS Backtest Metrics
+
+on:
+  schedule:
+    - cron: "0 0 * * 0"  # Weekly every Sunday at 00:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Python Dependencies
+        run: pip install -r requirements.txt
+      - name: Fetch Latest 30d Binance Data & Run OOS Backtest
+        run: |
+          python -m quant_engine.fetch_data --symbols BTCUSDT ETHUSDT SOLUSDT --days 30
+          python -m quant_engine.backtester --y BTCUSDT --x ETHUSDT
+      - name: Commit Updated OOS Metrics
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/backtest_metrics.json
+          git diff --staged --quiet || git commit -m "chore: refresh weekly OOS backtest metrics"
+          git push
