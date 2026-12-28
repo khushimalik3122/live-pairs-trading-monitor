@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Build TypeScript Dashboard
+        working-directory: dashboard
+        run: npm ci && npm run build
+      - name: Install Python Dependencies
+        run: pip install -r requirements.txt
+      - name: Run Pytest
+        run: pytest -v
+      - name: Run Flake8
+        run: flake8 quant_engine tests --max-line-length=110

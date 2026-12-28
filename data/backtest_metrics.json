@@ -1,0 +1,18 @@
+{
+  "pair": "BTCUSDT/ETHUSDT",
+  "in_sample_bars": 30239,
+  "oos_bars": 12960,
+  "q_opt": 1e-05,
+  "r_opt": 0.01,
+  "lookback": 120,
+  "taker_fee_bps": 6.0,
+  "slippage_bps": 2.0,
+  "oos_sharpe": 72.967,
+  "oos_sortino": 44.327,
+  "oos_max_drawdown_pct": -0.92,
+  "oos_total_return_pct": 73.71,
+  "oos_win_rate_pct": 54.81,
+  "oos_profit_factor": 1.19,
+  "oos_num_trades": 343,
+  "circuit_breaker_halts": 35
+}

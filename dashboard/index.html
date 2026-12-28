@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Real-Time Statistical Arbitrage & Pairs Trading Monitor</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <h1>STAT-ARB // LIVE PAIRS TERMINAL</h1>
+      <span id="ws-status" class="ws-pill">WS: DISCONNECTED</span>
+    </div>
+    <div class="controls">
+      <select id="pair-select" aria-label="Trading Pair">
+        <option value="BTCUSDT/ETHUSDT">BTCUSDT / ETHUSDT</option>
+        <option value="SOLUSDT/ETHUSDT">SOLUSDT / ETHUSDT</option>
+      </select>
+      <button id="btn-toggle" class="btn btn-emerald">Start Live Feed</button>
+      <button id="btn-reset" class="btn btn-slate">Reset Paper Account</button>
+    </div>
+  </header>
+
+  <section class="kpi-grid">
+    <div class="kpi-card">
+      <span class="kpi-label">Live Net P&amp;L</span>
+      <span id="kpi-pnl" class="kpi-value text-emerald">+$0.00 (0.00%)</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">OOS Sharpe Ratio</span>
+      <span id="kpi-sharpe" class="kpi-value">--</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">OOS Max Drawdown</span>
+      <span id="kpi-mdd" class="kpi-value text-crimson">--</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Kalman β_t / Z-Score</span>
+      <span class="kpi-value"><span id="kpi-beta">1.0000</span> / <span id="kpi-z">0.00</span></span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Tick-to-Signal Latency</span>
+      <span id="kpi-latency" class="kpi-value">0.00 ms</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Circuit Breaker (|Z| &gt; 4)</span>
+      <span id="kpi-circuit" class="badge badge-emerald">ACTIVE</span>
+    </div>
+  </section>
+
+  <main class="charts-grid">
+    <div class="chart-panel" id="chart-zscore"></div>
+    <div class="chart-panel" id="chart-beta"></div>
+  </main>
+
+  <section class="ledger-panel">
+    <div class="ledger-header">
+      <h2>Persistent Execution Ledger (localStorage)</h2>
+      <button id="btn-export" class="btn btn-slate">Export CSV</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Time (UTC)</th>
+            <th>Pair</th>
+            <th>Side</th>
+            <th>Qty (Y / X)</th>
+            <th>Entry → Exit Z</th>
+            <th>Fees + Slippage</th>
+            <th>Realized P&amp;L</th>
+          </tr>
+        </thead>
+        <tbody id="ledger-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <script type="module" src="dist/main.js"></script>
+</body>
+</html>

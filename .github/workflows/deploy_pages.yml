@@ -1,0 +1,36 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Build TypeScript Dashboard
+        working-directory: dashboard
+        run: npm ci && npm run build
+      - name: Prepare Pages Artifact
+        run: |
+          mkdir -p _site/dashboard _site/data
+          cp -r dashboard/* _site/dashboard/
+          cp data/backtest_metrics.json _site/data/
+          echo '<meta http-equiv="refresh" content="0; url=dashboard/index.html">' > _site/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
