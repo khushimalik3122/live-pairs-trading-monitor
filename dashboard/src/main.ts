@@ -8,6 +8,8 @@ declare const Plotly: {
 };
 
 const MAX_PLOT_POINTS = 180;
+const UI_THROTTLE_MS = 200;
+let lastRenderTime = 0;
 let wsClient: BinanceWSClient | null = null;
 let kalman = new KalmanFilter2D(1e-5, 1e-5, 1e-2);
 let ringBuffer = new RingBuffer(120);
@@ -124,8 +126,11 @@ function handleTick(yTick: BookTick, xTick: BookTick): void {
   trader.evaluate(pair, z, res.spread, res.beta, yTick.mid, xTick.mid, avgHalfSpread);
 
   const latencyMs = performance.now() - t0;
-  const now = new Date();
+  const nowMs = performance.now();
+  if (nowMs - lastRenderTime < UI_THROTTLE_MS) return;
+  lastRenderTime = nowMs;
 
+  const now = new Date();
   Plotly.extendTraces("chart-zscore", { x: [[now]], y: [[z]] }, [0], MAX_PLOT_POINTS);
   Plotly.extendTraces(
     "chart-beta",
