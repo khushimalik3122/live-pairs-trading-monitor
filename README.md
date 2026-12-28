@@ -18,12 +18,12 @@ Most retail finance projects rely on static CSV files and basic ML/LSTM models t
 
 ```mermaid
 flowchart LR
-    A[Binance REST API<br/>1m Historical Klines] --> B[Python Research Engine<br/>quant_engine/]
-    B --> C[GitHub Actions CI<br/>pytest + flake8]
-    B --> D[backtest_metrics.json<br/>OOS Sharpe & MDD]
-    E[Binance Live WebSocket<br/>bookTicker Feed] --> F[TypeScript Kalman Engine<br/>2x2 State-Space <1ms]
-    F --> G[Circuit Breaker<br/>|Z| > 4.0 Auto-Halt]
-    G --> H[GitHub Pages Live UI<br/>Paper Trader + localStorage]
+    A["Binance REST API<br/>1m Historical Klines"] --> B["Python Research Engine<br/>quant_engine/"]
+    B --> C["GitHub Actions CI<br/>pytest + flake8"]
+    B --> D["backtest_metrics.json<br/>OOS Sharpe & MDD"]
+    E["Binance Live WebSocket<br/>bookTicker Feed"] --> F["TypeScript Kalman Engine<br/>2x2 State-Space <1ms"]
+    F --> G["Circuit Breaker<br/>|Z| > 4.0 Auto-Halt"]
+    G --> H["GitHub Pages Live UI<br/>Paper Trader + localStorage"]
     D --> H
 ```
 
